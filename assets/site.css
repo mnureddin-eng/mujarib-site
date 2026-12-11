@@ -27,6 +27,10 @@ svg{width:24px;height:24px;fill:currentColor}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 0}
 .brand{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-decoration:none;font-size:22px;line-height:1}
 .wm{font-variation-settings:"opsz" 144}
+.brand{display:flex;flex-direction:column;gap:3px}
+.line{font-family:"Inter Tight",system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--dim);letter-spacing:0}
+.line-big{color:var(--dim);font-size:17px;margin:6px 0 0}
+.sheet-line{font-family:var(--serif);font-weight:600;color:var(--ink)!important;margin:0 0 6px!important}
 .wm-j{position:relative;display:inline-block}
 .wm-j::after{content:"";position:absolute;left:58%;top:.21em;width:.2em;height:.2em;border-radius:50%;background:var(--amber);transform:translateX(-50%);box-shadow:0 0 .25em #F2A93B99}
 .follow{font-size:14px;font-weight:600;padding:8px 14px;border:1px solid #ffffff33;border-radius:999px;min-height:36px}
@@ -87,7 +91,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;displa
 .exp{color:#6e6a62;font-size:14px!important;margin-top:24px}
 
 /* end card */
-.end{display:grid;place-items:center;padding:24px}
+.end{display:grid;place-items:center;padding:24px;overflow-y:auto}
 .end-in{max-width:30rem;text-align:center}
 .brand.big{font-size:52px;margin:0}
 .proverb{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;margin:22px 0}

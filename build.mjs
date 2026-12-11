@@ -49,7 +49,7 @@ function fixSection(f, base, primary) {
  <script type="application/json" class="vdata">${JSON.stringify({duration: v.duration, steps: v.steps.map(({start, end}) => ({start, end})), chapters: v.chapters}).replace(/</g, '\\u003c')}</script>
  <div class="panes">
   <div class="pane watch">
-   <div class="top"><a class="brand" href="${base}">${wordmark}</a><button class="follow" type="button">Follow</button></div>
+   <div class="top"><a class="brand" href="${base}">${wordmark}<span class="line">${esc(site.line)}</span></a><button class="follow" type="button">Follow</button></div>
    <p class="q">${esc(v.question)}</p>
    <div class="stage">
     <video playsinline preload="${primary ? 'metadata' : 'none'}" poster="${u}poster.jpg" src="${u}video.mp4"></video>
@@ -92,6 +92,7 @@ const endCard = base => `
 <section class="end">
  <div class="end-in">
   <p class="brand big">${wordmark}</p>
+  <p class="line-big">${esc(site.line)}</p>
   <p class="lead">${esc(site.tagline)}</p>
   <p>Mujarib is Arabic for "one who has tried it". Each fix here started as a real problem we lived through. Short video first, then the full steps and the sources behind them.</p>
   <p>Lived experience is solid, factual ground. We share it in the service of others, because we care. The best of people are those most useful to others.</p>
@@ -110,6 +111,7 @@ const followDialog = () => {
 <dialog class="sheet" id="follow">
  <form method="post" ${action ? `action="${action}" target="_blank"` : ''} data-live="${action ? 1 : 0}">
   <h2>Follow topics</h2>
+  <p class="sheet-line">Lived experience + you = the fix.</p>
   <p>We'll email you when a new fix comes out in the topics you pick. Nothing else.</p>
   <fieldset>${topics.map(t => `<label><input type="checkbox" name="tag" value="${esc(t)}"> ${esc(topicName(t))}</label>`).join('')}
    <label><input type="checkbox" name="tag" value="all"> Everything</label></fieldset>
