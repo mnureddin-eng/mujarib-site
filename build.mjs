@@ -133,7 +133,9 @@ function page({title, description, base, body, head = '', canonical, home = fals
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="theme-color" content="#16181D">
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="${base}assets/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
 <link rel="preload" href="${base}assets/intertight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Mujarib" href="${base}feed.xml">
