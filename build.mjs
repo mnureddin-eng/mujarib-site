@@ -190,7 +190,7 @@ for (const f of fixes) {
 
 fs.writeFileSync(path.join(out, 'index.html'), page({
   title: `Mujarib: ${site.tagline}`, description: site.description, base: './', canonical: `${site.url}/`, home: true,
-  head: `<meta property="og:title" content="Mujarib"><meta property="og:description" content="${esc(site.description)}">`,
+  head: `<meta property="og:title" content="Mujarib"><meta property="og:description" content="${esc(site.description)}"><meta property="og:image" content="${site.url}/assets/share.png"><meta name="twitter:card" content="summary_large_image">`,
   body: fixes.map((f, i) => fixSection(f, './', false)).join('') + endCard('./'),
 }));
 
