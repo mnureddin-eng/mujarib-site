@@ -45,7 +45,7 @@ function fixSection(f, base, primary) {
   const stepList = v.steps.map((s, i) => `<li><button class="jump" data-seek="${s.start}"><span class="t">${clock(s.start)}</span> ${esc(s.label)}</button></li>`).join('');
   const transcript = v.steps.map(s => `<p>${esc(s.text)}</p>`).join('');
   return `
-<section class="fix" id="${f.slug}" data-url="${u}" data-title="${esc(f.meta.title)}">
+<section class="fix" id="${f.slug}" data-slug="${f.slug}" data-url="${u}" data-title="${esc(f.meta.title)}">
  <script type="application/json" class="vdata">${JSON.stringify({duration: v.duration, steps: v.steps.map(({start, end}) => ({start, end})), chapters: v.chapters}).replace(/</g, '\\u003c')}</script>
  <div class="panes">
   <div class="pane watch">
@@ -65,14 +65,15 @@ function fixSection(f, base, primary) {
      <button class="prev" aria-label="Replay this step, or go back one step">${icons.prev}</button>
      <button class="play" aria-label="Play">${icons.play}${icons.pause}</button>
      <button class="step" aria-label="Play to the next step and pause">${icons.step}<span>Next step</span></button>
-     <button class="more" type="button">Details <span aria-hidden="true">›</span></button>
+     <span class="lockline">Watch it through once to unlock the steps and the full fix.</span>
+     <button class="more" type="button">Full fix <span aria-hidden="true">›</span></button>
     </div>
-    <div class="hint" hidden><b>New:</b> ▶| plays one step, then waits for you. |◀ replays it. Handy when you're doing the fix as you watch. <button type="button">Got it</button></div>
+    <div class="hint" hidden><b>Unlocked.</b> Now do it with us: ▶| plays one step, then waits for you. |◀ replays it. <button type="button">Got it</button></div>
    </div>
   </div>
   <article class="pane details">
    <button class="back" type="button"><span aria-hidden="true">‹</span> Video</button>
-   <div class="veil"><p>The full fix, the steps and the sources are here.</p><p class="muted">Watch first, or skip the mystery.</p><button class="unveil" type="button">Show the fix</button></div>
+   <div class="veil"><span class="veil-dot" aria-hidden="true"></span><p><b>The full fix unlocks after your first full watch.</b></p><p class="muted">Steps, sources and what we've seen. It stays unlocked after that.</p><button class="back2" type="button">Watch the video</button></div>
    <div class="body">
    <p class="kicker">${esc(topicName(f.meta.category))} · checked ${esc(f.meta.last_verified)}</p>
    <${H}>${esc(f.meta.title)}</${H}>

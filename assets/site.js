@@ -53,6 +53,7 @@
     };
     const play = () => { stopAt = null; fix.classList.remove('stepping'); start(); };
     const step = () => {
+      if (!unlocked) return;
       let t = video.currentTime;
       if (video.ended || t >= data.duration - 0.2) { video.currentTime = t = 0; }
       const i = nextStepFrom(t);
@@ -64,6 +65,7 @@
     };
     // |◀ replays the current step from its start; pressed again near a step's start, it goes one step back.
     const prev = () => {
+      if (!unlocked) return;
       const t = video.currentTime;
       let i = stepIndex(t);
       if (video.ended) i = steps.length - 1;
@@ -75,6 +77,7 @@
     };
     const toggle = () => (video.paused ? play() : video.pause());
     const seek = (t, autoplay = true) => {
+      if (!unlocked && t > maxT + 0.5) return;
       video.currentTime = t; paint();
       if (autoplay) play();
     };
@@ -82,10 +85,29 @@
     const showDetails = () => panes.scrollTo({left: panes.clientWidth, behavior: 'smooth'});
 
     video.addEventListener('play', () => { fix.classList.add('playing'); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
-    const reveal = chapters[1]?.start ?? 0;
-    video.addEventListener('pause', () => { fix.classList.remove('playing'); paint(); showHint(); });
-    video.addEventListener('timeupdate', () => { if (video.currentTime >= reveal) fix.classList.add('revealed'); });
-    fix.querySelector('.unveil').addEventListener('click', () => fix.classList.add('revealed'));
+    // First watch is linear: no skipping ahead, steps and full fix unlock at the end.
+    const key = 'mj-watched-' + fix.dataset.slug;
+    let unlocked = store.get(key) === '1', maxT = 0;
+    const markAhead = () => {
+      segs.forEach((el, k) => el.classList.toggle('ahead', !unlocked && steps[k].start > maxT + 0.5));
+      chips.forEach((el, k) => el.classList.toggle('ahead', !unlocked && chapters[k].start > maxT + 0.5));
+    };
+    const unlock = () => {
+      if (unlocked) return;
+      unlocked = true; store.set(key, '1');
+      fix.classList.add('unlocked', 'just-unlocked');
+      markAhead();
+      setTimeout(() => showHint(true), 600);
+    };
+    if (unlocked) fix.classList.add('unlocked');
+    video.addEventListener('pause', () => { fix.classList.remove('playing'); paint(); if (unlocked) showHint(); });
+    video.addEventListener('timeupdate', () => {
+      if (!unlocked && video.currentTime > maxT && video.currentTime - maxT < 2) { maxT = video.currentTime; markAhead(); }
+      if (video.currentTime >= data.duration - 0.6) unlock();
+    });
+    video.addEventListener('ended', unlock);
+    markAhead();
+    fix.querySelector('.back2').addEventListener('click', () => showWatch());
     video.addEventListener('ended', () => { fix.classList.remove('playing', 'stepping'); stopAt = null; });
     video.addEventListener('seeked', paint);
     video.addEventListener('click', toggle);
@@ -101,7 +123,7 @@
       seek(+el.dataset.seek);
     }));
 
-    const showHint = () => { if (!hintShown && !store.get('mj-hint') && !video.ended) { hint.hidden = false; hintShown = true; } };
+    const showHint = (force) => { if (!hintShown && !store.get('mj-hint') && (force === true || !video.ended)) { hint.hidden = false; hintShown = true; } };
     const dismissHint = () => { if (!hint.hidden) { hint.hidden = true; store.set('mj-hint', '1'); } };
     hint.querySelector('button').addEventListener('click', dismissHint);
 
