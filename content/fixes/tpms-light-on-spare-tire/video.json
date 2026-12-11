@@ -1,0 +1,63 @@
+{
+  "question": "Tire light won't go off?",
+  "published": "2026-12-11",
+  "duration": 47.47,
+  "steps": [
+    {
+      "start": 0,
+      "end": 9.32,
+      "label": "The light that won't go off",
+      "text": "First cold morning of the season. The tire light comes on. You fill your tires twice, and it's still on. You're not crazy. Something's hiding."
+    },
+    {
+      "start": 9.52,
+      "end": 14.64,
+      "label": "A glitch?",
+      "text": "Is your car's brain getting things mixed up? Nope. It knows something you don't."
+    },
+    {
+      "start": 14.96,
+      "end": 22.72,
+      "label": "The fifth tire",
+      "text": "It's watching five tires, not four. And the fifth one is hiding in your trunk: your spare, with its own pressure sensor."
+    },
+    {
+      "start": 22.96,
+      "end": 33.44,
+      "label": "The fix",
+      "text": "Spares sit for years slowly losing air, and cold weather pushes the pressure down even further. Fill it to the pressure on your door sticker, drive a few minutes, and the light goes off."
+    },
+    {
+      "start": 33.52,
+      "end": 42.64,
+      "label": "When it's not the spare",
+      "text": "Not every car monitors the spare, so check your owner's manual. And if the light blinks first, then stays on, that's a sensor fault, not low air."
+    },
+    {
+      "start": 42.76,
+      "end": 47.47,
+      "label": "Sign-off",
+      "text": "We lived it, so you don't have to. Mujarib."
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "label": "Problem"
+    },
+    {
+      "start": 14.96,
+      "label": "Cause",
+      "reveal": true
+    },
+    {
+      "start": 22.96,
+      "label": "Fix",
+      "reveal": true
+    },
+    {
+      "start": 33.52,
+      "label": "Caveats"
+    }
+  ]
+}

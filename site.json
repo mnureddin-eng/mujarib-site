@@ -1,0 +1,11 @@
+{
+  "name": "Mujarib",
+  "url": "https://mujarib.net",
+  "tagline": "We lived it, so you don't have to.",
+  "description": "Short videos of fixes we found by living through the problem, with the full steps and sources.",
+  "newsletter": {
+    "provider": "buttondown",
+    "username": null
+  },
+  "secondary": "If knowledge is silver, lived experience is golden."
+}
