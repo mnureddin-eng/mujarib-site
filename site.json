@@ -5,7 +5,7 @@
   "description": "Short videos of fixes we found by living through the problem, with the full steps and sources.",
   "newsletter": {
     "provider": "buttondown",
-    "username": null
+    "username": "m.nureddin"
   },
   "secondary": "If knowledge is silver, lived experience is golden."
 }
