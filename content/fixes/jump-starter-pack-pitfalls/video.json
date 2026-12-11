@@ -1,0 +1,69 @@
+{
+  "question": "Do jump starter packs really work?",
+  "published": "2026-12-11",
+  "duration": 69.72,
+  "steps": [
+    {
+      "start": 0.0,
+      "end": 6.48,
+      "label": "Do they really work?",
+      "text": "Do jump starter power banks really work? We were about to find out. Or get stuck for the day."
+    },
+    {
+      "start": 6.96,
+      "end": 16.08,
+      "label": "The click",
+      "text": "Click. A dim dashboard. Our Camry's battery was weak. Honestly? We hesitated. That's a lot of current to clamp on by hand."
+    },
+    {
+      "start": 16.32,
+      "end": 23.64,
+      "label": "The old way",
+      "text": "The old way says: find a second car, find cables, find a helper. And hope nobody mixes up red and black."
+    },
+    {
+      "start": 23.84,
+      "end": 33.44,
+      "label": "What happened",
+      "text": "It started like a charm. A good pack guards you: it checks the polarity and holds back the power until the clamps are right. No second car. Fits in a drawer."
+    },
+    {
+      "start": 33.6,
+      "end": 48.92,
+      "label": "Where packs let you down",
+      "text": "But it can still let you down. Keep it charged well past the maker's minimum. Compare start-assist amps, not the giant peak number. And on a nearly flat battery, the pack may refuse to fire. Override turns the safety off, so go slow."
+    },
+    {
+      "start": 49.12,
+      "end": 64.48,
+      "label": "Before you rely on one",
+      "text": "This is for ordinary gas cars. Hybrids and EVs have their own rules, so check the manual. Keep it at home and charged, not baking in a hot car. And if it just clicks, clamp onto clean metal. Still nothing? The battery itself may be the problem."
+    },
+    {
+      "start": 64.72,
+      "end": 67.92,
+      "label": "Sign-off",
+      "text": "Mujarib. We lived it, so you don't have to."
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "label": "Problem"
+    },
+    {
+      "start": 23.84,
+      "label": "Cause",
+      "reveal": true
+    },
+    {
+      "start": 33.6,
+      "label": "Fix",
+      "reveal": true
+    },
+    {
+      "start": 49.12,
+      "label": "Caveats"
+    }
+  ]
+}
