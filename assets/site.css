@@ -26,6 +26,7 @@ svg{width:24px;height:24px;fill:currentColor}
 .watch{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 0}
 .brand{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-decoration:none;font-size:22px;line-height:1}
+.wm{font-variation-settings:"opsz" 144}
 .wm-j{position:relative;display:inline-block}
 .wm-j::after{content:"";position:absolute;left:58%;top:.21em;width:.2em;height:.2em;border-radius:50%;background:var(--amber);transform:translateX(-50%);box-shadow:0 0 .25em #F2A93B99}
 .follow{font-size:14px;font-weight:600;padding:8px 14px;border:1px solid #ffffff33;border-radius:999px;min-height:36px}

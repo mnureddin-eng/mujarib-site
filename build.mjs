@@ -28,7 +28,7 @@ const topics = [...new Set(fixes.map(f => f.meta.category))].sort();
 const topicName = t => t[0].toUpperCase() + t.slice(1);
 
 // ---------- pieces ----------
-const wordmark = '<span class="wm" aria-label="mujarib"><span aria-hidden="true">mu<span class="wm-j">ȷ</span>arib</span></span>';
+const wordmark = '<span class="wm" aria-label="mujarib"><span aria-hidden="true">mu<span class="wm-j">j</span>arib</span></span>';
 
 const icons = {
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
